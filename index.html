@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Martha Nanyonga — Elite Gym Trainer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lime: {
+              400: '#a8e63d',
+              500: '#8fd62a',
+              600: '#75bb1e',
+            },
+            dark: {
+              900: '#080808',
+              800: '#111111',
+              700: '#1a1a1a',
+              600: '#222222',
+              500: '#2e2e2e',
+            }
+          },
+          fontFamily: {
+            display: ['Bebas Neue', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: #080808; color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+    /* Grain texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.35;
+    }
+
+    .font-display { font-family: 'Bebas Neue', sans-serif; }
+
+    /* Nav */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.25rem 2rem; display: flex; align-items: center; justify-content: space-between; transition: background 0.4s ease, backdrop-filter 0.4s ease; }
+    nav.scrolled { background: rgba(8,8,8,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(168,230,61,0.1); }
+    .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.08em; color: #fff; }
+    .nav-logo span { color: #a8e63d; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.7); font-size: 0.85rem; font-weight: 500; text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s ease; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 0; height: 1.5px; background: #a8e63d; transition: width 0.25s ease; }
+    .nav-links a:hover { color: #a8e63d; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { background: #a8e63d; color: #080808; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.6rem 1.4rem; border: none; cursor: pointer; transition: background 0.2s ease, transform 0.15s ease; }
+    .nav-cta:hover { background: #8fd62a; transform: translateY(-1px); }
+    .nav-cta:active { transform: translateY(0); }
+
+    /* Hero */
+    .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: end; padding: 0 6vw; padding-top: 80px; position: relative; overflow: hidden; gap: 0; }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 70% 80%, rgba(168,230,61,0.07) 0%, transparent 70%), radial-gradient(ellipse 40% 50% at 20% 20%, rgba(168,230,61,0.04) 0%, transparent 60%); pointer-events: none; }
+    .hero-line { position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent 0%, #a8e63d 40%, transparent 100%); opacity: 0.5; }
+    .hero-text { padding-bottom: 8vh; z-index: 2; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(168,230,61,0.1); border: 1px solid rgba(168,230,61,0.25); color: #a8e63d; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.4rem 1rem; margin-bottom: 1.5rem; }
+    .hero-tag::before { content: ''; width: 6px; height: 6px; background: #a8e63d; border-radius: 50%; display: inline-block; animation: pulse-dot 2s infinite; }
+    @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.7)} }
+    .hero-heading { font-family: 'Bebas Neue', sans-serif; font-size: clamp(4rem, 9vw, 8rem); line-height: 0.92; letter-spacing: 0.02em; color: #fff; margin-bottom: 1.5rem; }
+    .hero-heading .accent { color: #a8e63d; display: block; }
+    .hero-desc { font-size: 1rem; color: rgba(255,255,255,0.55); line-height: 1.75; max-width: 420px; margin-bottom: 2.5rem; }
+    .hero-actions { display: flex; align-items: center; gap: 1.5rem; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.6rem; background: #a8e63d; color: #080808; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.9rem 2rem; border: none; cursor: pointer; text-decoration: none; transition: background 0.2s, transform 0.15s, box-shadow 0.2s; box-shadow: 0 0 0 0 rgba(168,230,61,0.3); }
+    .btn-primary:hover { background: #8fd62a; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(168,230,61,0.25); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-outline { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.7); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.9rem 1.8rem; background: transparent; cursor: pointer; text-decoration: none; transition: border-color 0.2s, color 0.2s, transform 0.15s; }
+    .btn-outline:hover { border-color: #a8e63d; color: #a8e63d; transform: translateY(-2px); }
+    .btn-outline:active { transform: translateY(0); }
+
+    .hero-image { position: relative; display: flex; align-items: flex-end; justify-content: center; z-index: 2; }
+    .hero-image img { width: 100%; max-width: 420px; height: 78vh; object-fit: cover; object-position: top; display: block; position: relative; z-index: 2; }
+    .hero-image-frame { position: absolute; inset: 0; background: linear-gradient(to top, #080808 0%, transparent 40%); z-index: 3; }
+    .hero-image-glow { position: absolute; bottom: -40px; left: 50%; transform: translateX(-50%); width: 60%; height: 200px; background: radial-gradient(ellipse, rgba(168,230,61,0.18) 0%, transparent 70%); z-index: 1; pointer-events: none; }
+    .hero-image-border { position: absolute; right: -12px; top: 20px; bottom: 20px; width: 2px; background: linear-gradient(to bottom, transparent, #a8e63d 30%, #a8e63d 70%, transparent); z-index: 4; }
+
+    /* Ticker */
+    .ticker-wrap { background: #a8e63d; overflow: hidden; padding: 0.75rem 0; }
+    .ticker-track { display: flex; gap: 0; animation: ticker 30s linear infinite; width: max-content; }
+    .ticker-item { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.12em; color: #080808; padding: 0 2.5rem; white-space: nowrap; }
+    .ticker-sep { color: #080808; opacity: 0.4; font-size: 1.2rem; align-self: center; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Stats */
+    .stats-section { padding: 5rem 6vw; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.06); border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .stat-card { background: #111; padding: 2.5rem 2rem; text-align: center; transition: background 0.2s; }
+    .stat-card:hover { background: #1a1a1a; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 4.5rem; line-height: 1; color: #a8e63d; letter-spacing: 0.02em; }
+    .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.45); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.5rem; font-weight: 500; }
+
+    /* About */
+    .about-section { padding: 7rem 6vw; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-img-wrap { position: relative; }
+    .about-img-wrap img { width: 100%; height: 580px; object-fit: cover; object-position: top; display: block; }
+    .about-img-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(168,230,61,0.08) 0%, transparent 60%); mix-blend-mode: overlay; pointer-events: none; }
+    .about-badge { position: absolute; bottom: 2rem; left: -2rem; background: #a8e63d; color: #080808; padding: 1.2rem 1.5rem; z-index: 2; }
+    .about-badge-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; line-height: 1; }
+    .about-badge-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.2rem; }
+    .about-accent-line { position: absolute; top: -1rem; right: -1rem; width: 2px; height: 60%; background: linear-gradient(to bottom, #a8e63d, transparent); }
+    .section-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #a8e63d; margin-bottom: 1rem; }
+    .section-heading { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 0.95; letter-spacing: 0.02em; color: #fff; margin-bottom: 1.5rem; }
+    .about-text { font-size: 0.95rem; color: rgba(255,255,255,0.55); line-height: 1.8; margin-bottom: 1.5rem; }
+    .about-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+    .pillar { display: flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; color: rgba(255,255,255,0.65); font-weight: 500; }
+    .pillar::before { content: ''; width: 8px; height: 8px; background: #a8e63d; flex-shrink: 0; }
+
+    /* Services */
+    .services-section { padding: 7rem 6vw; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,0.06); }
+    .service-card { background: #111; padding: 2.5rem; position: relative; overflow: hidden; transition: background 0.3s ease, transform 0.2s ease; cursor: default; group: true; }
+    .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: #a8e63d; transform: scaleX(0); transform-origin: left; transition: transform 0.35s ease; }
+    .service-card:hover { background: #161616; }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon { width: 52px; height: 52px; background: rgba(168,230,61,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; transition: background 0.3s; }
+    .service-card:hover .service-icon { background: rgba(168,230,61,0.2); }
+    .service-icon svg { width: 26px; height: 26px; fill: #a8e63d; }
+    .service-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.06em; color: #fff; margin-bottom: 0.75rem; }
+    .service-desc { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.75; }
+    .service-num { position: absolute; bottom: 1.5rem; right: 1.5rem; font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: rgba(255,255,255,0.04); letter-spacing: 0.04em; line-height: 1; }
+
+    /* Transformations */
+    .transform-section { padding: 7rem 6vw; background: #0e0e0e; }
+    .transform-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 4rem; }
+    .transform-card { position: relative; overflow: hidden; }
+    .transform-card img { width: 100%; height: 480px; object-fit: cover; object-position: top; display: block; transition: transform 0.5s ease; }
+    .transform-card:hover img { transform: scale(1.04); }
+    .transform-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,8,0.85) 0%, rgba(8,8,8,0.2) 50%, transparent 100%); }
+    .transform-label { position: absolute; bottom: 2rem; left: 2rem; z-index: 2; }
+    .transform-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.06em; color: #fff; line-height: 1; }
+    .transform-role { font-size: 0.75rem; color: #a8e63d; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; margin-top: 0.3rem; }
+    .transform-tag { position: absolute; top: 1.5rem; right: 1.5rem; background: #a8e63d; color: #080808; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.35rem 0.75rem; z-index: 2; }
+
+    /* Testimonials */
+    .testimonials-section { padding: 7rem 6vw; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,0.06); margin-top: 4rem; }
+    .testimonial-card { background: #111; padding: 2.5rem; transition: background 0.3s; }
+    .testimonial-card:hover { background: #161616; }
+    .testimonial-stars { display: flex; gap: 0.25rem; margin-bottom: 1.2rem; }
+    .star { width: 14px; height: 14px; fill: #a8e63d; }
+    .testimonial-text { font-size: 0.9rem; color: rgba(255,255,255,0.65); line-height: 1.8; margin-bottom: 1.5rem; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 0.75rem; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1.25rem; }
+    .testimonial-avatar { width: 38px; height: 38px; background: rgba(168,230,61,0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; color: #a8e63d; }
+    .testimonial-name { font-size: 0.82rem; font-weight: 700; color: #fff; letter-spacing: 0.04em; }
+    .testimonial-meta { font-size: 0.72rem; color: rgba(255,255,255,0.35); margin-top: 0.1rem; }
+
+    /* CTA */
+    .cta-section { padding: 7rem 6vw; text-align: center; position: relative; overflow: hidden; background: #0d0d0d; }
+    .cta-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(168,230,61,0.08) 0%, transparent 70%); pointer-events: none; }
+    .cta-heading { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 7vw, 6rem); line-height: 0.92; letter-spacing: 0.03em; color: #fff; margin-bottom: 1.5rem; }
+    .cta-heading .accent { color: #a8e63d; }
+    .cta-sub { font-size: 0.95rem; color: rgba(255,255,255,0.45); max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.75; }
+    .cta-actions { display: flex; justify-content: center; gap: 1.5rem; }
+
+    /* Contact */
+    .contact-section { padding: 7rem 6vw; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .contact-icon { width: 44px; height: 44px; background: rgba(168,230,61,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-icon svg { width: 20px; height: 20px; fill: #a8e63d; }
+    .contact-detail-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.35); font-weight: 600; margin-bottom: 0.25rem; }
+    .contact-detail-val { font-size: 0.92rem; color: rgba(255,255,255,0.75); font-weight: 500; }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.4); font-weight: 600; }
+    .form-input, .form-textarea { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.08); color: #fff; font-size: 0.88rem; font-family: 'Inter', sans-serif; padding: 0.85rem 1rem; outline: none; transition: border-color 0.2s ease; }
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.25); }
+    .form-input:focus, .form-textarea:focus { border-color: #a8e63d; }
+    .form-textarea { min-height: 120px; resize: vertical; }
+
+    /* Footer */
+    footer { background: #080808; border-top: 1px solid rgba(255,255,255,0.06); padding: 3rem 6vw 2rem; }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; gap: 2rem; flex-wrap: wrap; }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.08em; color: #fff; margin-bottom: 0.6rem; }
+    .footer-logo span { color: #a8e63d; }
+    .footer-tagline { font-size: 0.8rem; color: rgba(255,255,255,0.3); max-width: 220px; line-height: 1.6; }
+    .footer-links-group { }
+    .footer-links-title { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); font-weight: 700; margin-bottom: 1rem; }
+    .footer-links { display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links a { font-size: 0.85rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: #a8e63d; }
+    .footer-socials { display: flex; gap: 0.75rem; margin-top: 1rem; }
+    .social-btn { width: 38px; height: 38px; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+    .social-btn:hover { background: #a8e63d; transform: translateY(-2px); }
+    .social-btn:hover svg { fill: #080808; }
+    .social-btn svg { width: 16px; height: 16px; fill: rgba(255,255,255,0.6); transition: fill 0.2s; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.25); }
+
+    /* Mobile menu */
+    .mobile-menu-btn { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .mobile-menu-btn span { display: block; width: 24px; height: 2px; background: #fff; transition: transform 0.2s, opacity 0.2s; }
+    .mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #080808; z-index: 200; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: #fff; text-decoration: none; letter-spacing: 0.06em; transition: color 0.2s; }
+    .mobile-menu a:hover { color: #a8e63d; }
+    .mobile-close { position: absolute; top: 1.5rem; right: 2rem; font-size: 2rem; color: #fff; cursor: pointer; background: none; border: none; line-height: 1; }
+
+    /* Animations */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up-delay-1 { transition-delay: 0.1s; }
+    .fade-up-delay-2 { transition-delay: 0.2s; }
+    .fade-up-delay-3 { transition-delay: 0.3s; }
+    .fade-up-delay-4 { transition-delay: 0.4s; }
+    .fade-up-delay-5 { transition-delay: 0.5s; }
+
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; padding-top: 100px; }
+      .hero-image { order: -1; max-height: 50vh; }
+      .hero-image img { height: 50vh; max-width: 300px; }
+      .about-section, .contact-section { grid-template-columns: 1fr; gap: 3rem; }
+      .services-grid, .testimonials-grid { grid-template-columns: 1fr 1fr; }
+      .stats-section { grid-template-columns: repeat(2, 1fr); }
+      .transform-grid { grid-template-columns: 1fr; }
+      .nav-links, .nav-cta { display: none; }
+      .mobile-menu-btn { display: flex; }
+    }
+    @media (max-width: 640px) {
+      .services-grid, .testimonials-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .about-badge { left: 0; bottom: -1.5rem; }
+      .footer-top { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav id="navbar">
+    <div class="nav-logo">Martha<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book Session</button>
+    <div class="mobile-menu-btn" onclick="document.getElementById('mobileMenu').classList.add('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" onclick="document.getElementById('mobileMenu').classList.remove('open')">&times;</button>
+    <a href="#about" onclick="document.getElementById('mobileMenu').classList.remove('open')">About</a>
+    <a href="#services" onclick="document.getElementById('mobileMenu').classList.remove('open')">Services</a>
+    <a href="#gallery" onclick="document.getElementById('mobileMenu').classList.remove('open')">Gallery</a>
+    <a href="#testimonials" onclick="document.getElementById('mobileMenu').classList.remove('open')">Testimonials</a>
+    <a href="#contact" onclick="document.getElementById('mobileMenu').classList.remove('open')">Contact</a>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-line"></div>
+    <div class="hero-text">
+      <div class="hero-tag fade-up">Elite Personal Trainer</div>
+      <h1 class="hero-heading fade-up fade-up-delay-1">
+        TRAIN<br/>
+        HARD<br/>
+        <span class="accent">LIVE BOLD</span>
+      </h1>
+      <p class="hero-desc fade-up fade-up-delay-2">Martha Nanyonga a certified gym trainer dedicated to transforming your body, mindset and lifestyle through expert coaching and personalized programs.</p>
+      <div class="hero-actions fade-up fade-up-delay-3">
+        <a href="#contact" class="btn-primary">
+          Start Your Journey
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#services" class="btn-outline">View Programs</a>
+      </div>
+    </div>
+    <div class="hero-image fade-up fade-up-delay-2">
+      <div class="hero-image-glow"></div>
+      <div class="hero-image-border"></div>
+      <img src="brand_assets/photo1.jpg" alt="Martha Nanyonga - Elite Gym Trainer" />
+      <div class="hero-image-frame"></div>
+    </div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span class="ticker-item">Personal Training</span><span class="ticker-sep">•</span>
+      <span class="ticker-item">Weight Loss</span><span class="ticker-sep">•</span>
+      <span class="ticker-item">Muscle Building</span><span class="ticker-sep">•</span>
+      <span class="ticker-item">Nutrition Coaching</span><span class="ticker-sep">•</span>
+      <span class="ticker-item">Online Programs</span><span class="ticker-sep">•</span>
+      <span class="ticker-item">Group Classes</span><span class="ticker-sep">•</span>
+      <span class="ticker-item">Body Transformation</span><span class="ticker-sep">•</span>
+      <span class="ticker-item">Strength Training</span><span class="ticker-sep">•</span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item">Personal Training</span><span class="ticker-sep">•</span>
+      <span class="ticker-item">Weight Loss</span><span class="ticker-sep">•</span>
+      <span class="ticker-item">Muscle Building</span><span class="ticker-sep">•</span>
+      <span class="ticker-item">Nutrition Coaching</span><span class="ticker-sep">•</span>
+      <span class="ticker-item">Online Programs</span><span class="ticker-sep">•</span>
+      <span class="ticker-item">Group Classes</span><span class="ticker-sep">•</span>
+      <span class="ticker-item">Body Transformation</span><span class="ticker-sep">•</span>
+      <span class="ticker-item">Strength Training</span><span class="ticker-sep">•</span>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-section">
+    <div class="stat-card fade-up">
+      <div class="stat-num" data-target="500">0</div>
+      <div class="stat-label">Happy Clients</div>
+    </div>
+    <div class="stat-card fade-up fade-up-delay-1">
+      <div class="stat-num" data-target="5">0</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-card fade-up fade-up-delay-2">
+      <div class="stat-num" data-target="97">0</div>
+      <div class="stat-label">% Success Rate</div>
+    </div>
+    <div class="stat-card fade-up fade-up-delay-3">
+      <div class="stat-num" data-target="12">0</div>
+      <div class="stat-label">Programs Offered</div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section class="about-section" id="about">
+    <div class="about-img-wrap fade-up">
+      <img src="brand_assets/photo2.jpg" alt="Martha Nanyonga in gym" />
+      <div class="about-img-overlay"></div>
+      <div class="about-badge">
+        <div class="about-badge-num">5+</div>
+        <div class="about-badge-label">Years Coaching</div>
+      </div>
+      <div class="about-accent-line"></div>
+    </div>
+    <div class="about-content">
+      <p class="section-label fade-up">About Martha</p>
+      <h2 class="section-heading fade-up fade-up-delay-1">YOUR COACH.<br/>YOUR CHAMPION.</h2>
+      <p class="about-text fade-up fade-up-delay-2">I'm Martha Nanyonga a certified personal trainer with over 5 years of hands-on coaching experience. My mission is simple: help you unlock the strongest, healthiest version of yourself through science-backed training and genuine accountability.</p>
+      <p class="about-text fade-up fade-up-delay-3">Whether you're starting from scratch or pushing past a plateau, I build personalized programs that fit your life, your goals, and your pace. No cookie-cutter plans. No empty promises. Just results.</p>
+      <div class="about-pillars fade-up fade-up-delay-3">
+        <div class="pillar">Certified Personal Trainer</div>
+        <div class="pillar">Nutrition Specialist</div>
+        <div class="pillar">Strength & Conditioning</div>
+        <div class="pillar">Online Coaching</div>
+        <div class="pillar">Weight Management</div>
+        <div class="pillar">Group Fitness Instructor</div>
+      </div>
+      <a href="#contact" class="btn-primary fade-up fade-up-delay-4">Work With Me
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services-section" id="services">
+    <div class="section-header">
+      <p class="section-label fade-up">What I Offer</p>
+      <h2 class="section-heading fade-up fade-up-delay-1">TRAINING PROGRAMS</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M6.5 6.5h11v11h-11zM2 8.5h4.5M17.5 8.5H22M2 15.5h4.5M17.5 15.5H22M8.5 2v4.5M15.5 2v4.5M8.5 17.5V22M15.5 17.5V22"/></svg>
+        </div>
+        <div class="service-title">Personal Training</div>
+        <div class="service-desc">One-on-one sessions tailored completely to your body, goals, and fitness level. Maximum results, minimum wasted effort.</div>
+        <div class="service-num">01</div>
+      </div>
+      <div class="service-card fade-up fade-up-delay-1">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 110 10A5 5 0 0112 2zM4 22v-2a8 8 0 0116 0v2"/></svg>
+        </div>
+        <div class="service-title">Weight Loss</div>
+        <div class="service-desc">Sustainable fat-loss programs combining cardio, resistance training, and dietary guidance to help you drop weight and keep it off.</div>
+        <div class="service-num">02</div>
+      </div>
+      <div class="service-card fade-up fade-up-delay-2">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>
+        </div>
+        <div class="service-title">Muscle Building</div>
+        <div class="service-desc">Hypertrophy-focused programming designed to build lean muscle mass, improve definition, and boost your metabolism.</div>
+        <div class="service-num">03</div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+        </div>
+        <div class="service-title">Nutrition Coaching</div>
+        <div class="service-desc">Personalized meal plans and macro tracking strategies that fuel performance, accelerate recovery, and support your physique goals.</div>
+        <div class="service-num">04</div>
+      </div>
+      <div class="service-card fade-up fade-up-delay-1">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 110-20 10 10 0 010 20zM2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
+        </div>
+        <div class="service-title">Online Coaching</div>
+        <div class="service-desc">Train anywhere in the world with remote programming, weekly check-ins, video analysis and 24/7 WhatsApp support.</div>
+        <div class="service-num">05</div>
+      </div>
+      <div class="service-card fade-up fade-up-delay-2">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="service-title">Group Classes</div>
+        <div class="service-desc">High-energy small group sessions that combine community motivation with the effectiveness of structured programming.</div>
+        <div class="service-num">06</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery / Transformations -->
+  <section class="transform-section" id="gallery">
+    <div class="section-header">
+      <p class="section-label fade-up">In The Gym</p>
+      <h2 class="section-heading fade-up fade-up-delay-1">REAL WORK.<br/>REAL RESULTS.</h2>
+    </div>
+    <div class="transform-grid">
+      <div class="transform-card fade-up">
+        <div class="transform-tag">Elite Trainer</div>
+        <img src="brand_assets/photo1.jpg" alt="Martha Nanyonga Training" />
+        <div class="transform-overlay"></div>
+        <div class="transform-label">
+          <div class="transform-name">MARTHA NANYONGA</div>
+          <div class="transform-role">Certified Personal Trainer</div>
+        </div>
+      </div>
+      <div class="transform-card fade-up fade-up-delay-1">
+        <div class="transform-tag">In Session</div>
+        <img src="brand_assets/photo2.jpg" alt="Martha Training Session" />
+        <div class="transform-overlay"></div>
+        <div class="transform-label">
+          <div class="transform-name">DEDICATED. FOCUSED.</div>
+          <div class="transform-role">Every rep. Every session.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="section-header">
+      <p class="section-label fade-up">Client Stories</p>
+      <h2 class="section-heading fade-up fade-up-delay-1">WHAT THEY SAY</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-up">
+        <div class="testimonial-stars">
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">"Martha completely transformed my body in 3 months. Her personalized approach and constant motivation made all the difference. I lost 14kg and finally love how I look!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AK</div>
+          <div>
+            <div class="testimonial-name">Amara Kiggundu</div>
+            <div class="testimonial-meta">Lost 14kg · 3 months</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up fade-up-delay-1">
+        <div class="testimonial-stars">
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">"I've tried many trainers but Martha is on another level. She knows exactly what your body needs and pushes you in the right way. Best investment I've made in my health."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">BD</div>
+          <div>
+            <div class="testimonial-name">Brian Ddungu</div>
+            <div class="testimonial-meta">Muscle gain · 6 months</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up fade-up-delay-2">
+        <div class="testimonial-stars">
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">"Martha's online coaching program is incredible. Even training remotely I never felt alone in my journey. Her check-ins and video feedback kept me consistent and progressing every week."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">CN</div>
+          <div>
+            <div class="testimonial-name">Christine Nakato</div>
+            <div class="testimonial-meta">Online client · 4 months</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-section">
+    <div class="cta-bg"></div>
+    <p class="section-label fade-up">Ready To Start?</p>
+    <h2 class="cta-heading fade-up fade-up-delay-1">YOUR BEST BODY<br/><span class="accent">STARTS NOW</span></h2>
+    <p class="cta-sub fade-up fade-up-delay-2">Stop waiting for the perfect moment. The perfect moment is right now. Book a free consultation and let's build your transformation plan together.</p>
+    <div class="cta-actions fade-up fade-up-delay-3">
+      <a href="#contact" class="btn-primary">Book Free Consultation
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="tel:+256700000000" class="btn-outline">Call Me</a>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact-section" id="contact">
+    <div>
+      <p class="section-label fade-up">Get In Touch</p>
+      <h2 class="section-heading fade-up fade-up-delay-1">LET'S START YOUR JOURNEY</h2>
+      <p class="about-text fade-up fade-up-delay-2" style="margin-bottom:2.5rem">Ready to transform? Reach out and I'll get back to you within 24 hours to schedule your free consultation.</p>
+      <div class="contact-info">
+        <div class="contact-item fade-up fade-up-delay-2">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">Phone / WhatsApp</div>
+            <div class="contact-detail-val">+256 700 000 000</div>
+          </div>
+        </div>
+        <div class="contact-item fade-up fade-up-delay-3">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-val">martha@marthafitness.com</div>
+          </div>
+        </div>
+        <div class="contact-item fade-up fade-up-delay-4">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="contact-detail-label">Location</div>
+            <div class="contact-detail-val">Kampala, Uganda</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fade-up fade-up-delay-1">
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" placeholder="Your first name" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" placeholder="Your last name" required />
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="you@example.com" required />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-input" placeholder="+256 ..." />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Program Interest</label>
+          <select class="form-input" style="cursor:pointer">
+            <option value="" disabled selected>Select a program</option>
+            <option>Personal Training</option>
+            <option>Weight Loss</option>
+            <option>Muscle Building</option>
+            <option>Nutrition Coaching</option>
+            <option>Online Coaching</option>
+            <option>Group Classes</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Your Goal</label>
+          <textarea class="form-textarea" placeholder="Tell me about your fitness goals and current situation..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center">
+          Send Message
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Martha<span>.</span></div>
+        <p class="footer-tagline">Transforming bodies and lives through expert coaching and relentless dedication.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.73a4.85 4.85 0 01-1.01-.04z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-links-title">Navigate</div>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-links-title">Programs</div>
+        <div class="footer-links">
+          <a href="#services">Personal Training</a>
+          <a href="#services">Weight Loss</a>
+          <a href="#services">Muscle Building</a>
+          <a href="#services">Nutrition Coaching</a>
+          <a href="#services">Online Coaching</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; 2026 Martha Nanyonga. All rights reserved.</div>
+      <div class="footer-copy">Kampala, Uganda</div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Intersection Observer for fade-up animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) {
+          el.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Counter animation
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.target);
+      const duration = 1800;
+      const step = target / (duration / 16);
+      let current = 0;
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          el.textContent = target + (el.dataset.target === '97' ? '%' : '+');
+          clearInterval(timer);
+        } else {
+          el.textContent = Math.floor(current) + (el.dataset.target === '97' ? '%' : '+');
+        }
+      }, 16);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
+    // Form submit
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.textContent = 'Message Sent! ✓';
+      btn.style.background = '#8fd62a';
+      setTimeout(() => {
+        btn.innerHTML = 'Send Message <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
